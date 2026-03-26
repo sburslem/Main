@@ -1,0 +1,89 @@
+# Email Automation Agent Configuration
+# =====================================
+
+# Outlook settings
+outlook:
+  # Which folder to monitor for unread emails
+  folder: "Inbox"
+  # Maximum emails to process per run
+  batch_size: 10
+  # Only process emails received after this time (natural language supported)
+  # e.g., "today", "yesterday", "last 2 hours"
+  since: "today"
+
+# Email filtering - controls which emails the agent responds to
+filtering:
+  # Only respond to emails matching these criteria
+  respond_to:
+    # Types of emails to handle (used in classification prompt)
+    categories:
+      - "internal support questions"
+      - "IT help requests"
+      - "process/policy queries"
+      - "system access requests"
+    # Optional: only respond to emails from these domains
+    # Leave empty to respond to all domains
+    allowed_sender_domains: []
+    # Optional: skip emails from these senders
+    skip_senders: []
+  # Always skip these types of emails
+  skip:
+    - "newsletters"
+    - "automated notifications"
+    - "calendar invites"
+    - "out of office replies"
+
+# SharePoint documentation settings
+sharepoint:
+  # Folder name(s) to search for documentation
+  # UPDATE THIS with your actual SharePoint folder names
+  folders:
+    - "PLACEHOLDER - Update with your SharePoint folder name"
+  # File types to search
+  file_types:
+    - "docx"
+    - "pdf"
+    - "xlsx"
+    - "pptx"
+  # Maximum number of documents to retrieve per query
+  max_docs: 5
+
+# Reply drafting settings
+reply:
+  # Tone for generated replies
+  tone: "professional and friendly"
+  # Additional instructions for the reply drafter
+  instructions: |
+    - Be concise and helpful
+    - Reference specific documentation when possible
+    - If unsure, acknowledge the question and offer to escalate
+    - Sign off with the team name below
+  # Sign-off name for replies
+  sign_off: "IT Support Team"
+  # Maximum reply length (approximate words)
+  max_length: 300
+
+# Power Automate integration
+power_automate:
+  # HTTP trigger URL from your Power Automate flow
+  # UPDATE THIS with your actual Power Automate webhook URL
+  webhook_url: "PLACEHOLDER - Update with your Power Automate HTTP trigger URL"
+  # Timeout in seconds for the webhook call
+  timeout: 30
+
+# Logging
+logging:
+  level: "INFO"
+  # Log file path (relative to project root)
+  file: "email_agent.log"
+
+# Safety settings
+safety:
+  # Require manual approval before sending (set to false for full automation)
+  require_approval: false
+  # Log all drafted replies before sending
+  log_drafts: true
+  # Maximum emails to auto-reply per run (safety limit)
+  max_replies_per_run: 10
+  # Dry run mode - drafts replies but doesn't send them
+  dry_run: true
